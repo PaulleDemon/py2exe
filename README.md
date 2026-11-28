@@ -1,4 +1,4 @@
-# py2exe: Python to EXE / Mac app converter in the browser
+# Py2exe: Python to EXE / Mac app converter in the browser
 
 A static web page that turns a Python project into a Windows x64 `.exe` or a
 macOS Apple Silicon `.app` with no server-side work. Everything runs in the
