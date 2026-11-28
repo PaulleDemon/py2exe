@@ -1,0 +1,20 @@
+# Builds the Python runtimes on a Windows runner and uploads them as an artifact.
+# Download the artifact and copy its contents into web/runtimes/ on your host.
+name: Build pyx2exe runtimes
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: python tools/build_runtime.py --out out
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/build_runtime.py --out out --default
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: python tools/build_runtime.py --out out
+      - uses: actions/upload-artifact@v4
+        with: { name: runtimes, path: out }

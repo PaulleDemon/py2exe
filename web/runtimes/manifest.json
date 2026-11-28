@@ -1,0 +1,14 @@
+{
+  "runtimes": [
+    {
+      "version": "3.12.16", "os": "macos", "arch": "arm64",
+      "file": "cpython-3.12.16+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "default": true
+    },
+    {
+      "version": "3.12.16", "os": "windows", "arch": "x64",
+      "file": "cpython-3.12.16+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+      "default": true
+    }
+  ]
+}
