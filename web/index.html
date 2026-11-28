@@ -1,535 +1,548 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python to EXE Converter &amp; Mac App Converter — Online, Free, No Install | PyUIBuilder</title>
-<meta name="description" content="Convert a Python script to a Windows .exe or a macOS app right in your browser. No PyInstaller, no install, your code never leaves your computer. Supports pip packages, Tkinter and CustomTkinter.">
-<style>
-  :root {
-    --bg: #f6f7f9; --panel: #ffffff; --panel2: #f1f3f6; --line: #e1e5eb; --line2: #cfd5de;
-    --text: #15181d; --muted: #5d6673; --accent: #ffd43b; --accent-ink: #8a6a00; --accent2: #3776ab;
-    --ok: #1a7f37; --warn: #9a6700; --err: #cf222e;
-    --radius: 14px; --mono: ui-monospace, "JetBrains Mono", Consolas, monospace;
-    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-         font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif; }
-  a { color: var(--accent2); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 20px 80px; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python to EXE Converter &amp; Mac App Converter - Online, Free, No Install | PyUIBuilder</title>
+  <meta name="description" content="Convert a Python script to a Windows .exe or a macOS app right in your browser. No PyInstaller, no install, your code never leaves your computer. Supports pip packages, Tkinter and CustomTkinter.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      --bg: #f6f7f9; --panel: #ffffff; --panel2: #f1f3f6; --line: #e1e5eb; --line2: #cfd5de;
+      --text: #15181d; --muted: #5d6673; --accent: #ffd43b; --accent-ink: #8a6a00; --accent2: #3776ab;
+      --ok: #1a7f37; --warn: #9a6700; --err: #cf222e;
+      --radius: 14px; --mono: ui-monospace, "JetBrains Mono", Consolas, monospace;
+      --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+          font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--accent2); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 20px 80px; }
 
-  .topbar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
-  .gh { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 99px;
-        color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600;
-        border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); transition: .15s; }
-  .gh:hover { border-color: var(--line2); background: var(--panel2); }
-  .gh svg { width: 20px; height: 20px; fill: currentColor; }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+    .gh { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 99px;
+          color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600;
+          border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); transition: .15s; }
+    .gh:hover { border-color: var(--line2); background: var(--panel2); }
+    .gh svg { width: 20px; height: 20px; fill: currentColor; }
 
-  header h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.02em; }
-  header h1 span { background: linear-gradient(transparent 62%, var(--accent) 62%); padding: 0 2px; }
-  header p { color: var(--muted); margin: 0 0 6px; max-width: 680px; }
-  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 28px; }
-  .badge { font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px;
-           color: var(--muted); background: var(--panel); }
-  .badge b { color: var(--text); font-weight: 600; }
+    header h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.02em; }
+    header h1 span { background: linear-gradient(transparent 62%, var(--accent) 62%); padding: 0 2px; }
+    header p { color: var(--muted); margin: 0 0 6px; max-width: 680px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 28px; }
+    .badge { font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px;
+            color: var(--muted); background: var(--panel); }
+    .badge b { color: var(--text); font-weight: 600; }
 
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-          padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
-  .card h2 { font-size: 15px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
-  .step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
-          background: var(--accent); color: #111; font-size: 13px; font-weight: 700; }
-  .hint { color: var(--muted); font-size: 13px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .card h2 { font-size: 15px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+    .step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+            background: var(--accent); color: #111; font-size: 13px; font-weight: 700; }
+    .hint { color: var(--muted); font-size: 13px; }
 
-  .drop { border: 2px dashed var(--line2); border-radius: 12px; padding: 30px 18px; text-align: center;
-          transition: .15s; cursor: pointer; background: var(--panel2); }
-  .drop:hover { border-color: var(--accent2); }
-  .drop.over { border-color: var(--accent2); background: #3776ab0f; }
-  .drop strong { display: block; font-size: 16px; margin-bottom: 6px; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  label.f { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
-  input[type=text], select, textarea {
-    width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--line2);
-    border-radius: 9px; padding: 9px 11px; font: inherit; }
-  textarea { font: 13.5px/1.5 var(--mono); min-height: 110px; resize: vertical; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid #3776ab55; outline-offset: 0; border-color: var(--accent2); }
+    .drop { border: 2px dashed var(--line2); border-radius: 12px; padding: 30px 18px; text-align: center;
+            transition: .15s; cursor: pointer; background: var(--panel2); }
+    .drop:hover { border-color: var(--accent2); }
+    .drop.over { border-color: var(--accent2); background: #3776ab0f; }
+    .drop strong { display: block; font-size: 16px; margin-bottom: 6px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label.f { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    input[type=text], select, textarea {
+      width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--line2);
+      border-radius: 9px; padding: 9px 11px; font: inherit; }
+    textarea { font: 13.5px/1.5 var(--mono); min-height: 110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #3776ab55; outline-offset: 0; border-color: var(--accent2); }
 
-  button, .btn { appearance: none; border: 1px solid var(--line2); background: var(--panel); color: var(--text);
-    padding: 9px 14px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 8px; transition: .15s; }
-  button:hover, .btn:hover { background: var(--panel2); border-color: var(--muted); }
-  button.primary, .btn.primary { background: var(--accent); color: #111; border-color: #f0c419; }
-  button.primary:hover, .btn.primary:hover { background: #ffcd1a; border-color: #e0b400; }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  .big { font-size: 17px; padding: 13px 22px; }
+    button, .btn { appearance: none; border: 1px solid var(--line2); background: var(--panel); color: var(--text);
+      padding: 9px 14px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px; transition: .15s; }
+    button:hover, .btn:hover { background: var(--panel2); border-color: var(--muted); }
+    button.primary, .btn.primary { background: var(--accent); color: #111; border-color: #f0c419; }
+    button.primary:hover, .btn.primary:hover { background: #ffcd1a; border-color: #e0b400; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .big { font-size: 17px; padding: 13px 22px; }
 
-  .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; background: var(--panel2); }
-  .seg input { display: none; }
-  .seg label { padding: 8px 14px; cursor: pointer; font-size: 14px; color: var(--muted); }
-  .seg input:checked + label { background: var(--panel); color: var(--text); font-weight: 600;
-                               box-shadow: inset 0 -2px 0 var(--accent2); }
+    .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; background: var(--panel2); }
+    .seg input { display: none; }
+    .seg label { padding: 8px 14px; cursor: pointer; font-size: 14px; color: var(--muted); }
+    .seg input:checked + label { background: var(--panel); color: var(--text); font-weight: 600;
+                                box-shadow: inset 0 -2px 0 var(--accent2); }
 
-  .files { max-height: 190px; overflow: auto; font: 13px/1.7 var(--mono); color: var(--muted);
-           background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; margin-top: 12px; }
-  .files .e { color: var(--accent2); font-weight: 600; }
-  .wheels li { font: 13px var(--mono); }
-  .iconpick { display: flex; gap: 10px; align-items: center; }
-  .iconpick .prev { width: 40px; height: 40px; border-radius: 9px; background: var(--panel2) center/contain no-repeat;
-                    border: 1px dashed var(--line2); flex: none; }
-  .iconpick .prev.has { border-style: solid; background-color: var(--panel); }
+    .files { max-height: 190px; overflow: auto; font: 13px/1.7 var(--mono); color: var(--muted);
+            background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; margin-top: 12px; }
+    .files .e { color: var(--accent2); font-weight: 600; }
+    .wheels li { font: 13px var(--mono); }
+    .iconpick { display: flex; gap: 10px; align-items: center; }
+    .iconpick .prev { width: 40px; height: 40px; border-radius: 9px; background: var(--panel2) center/contain no-repeat;
+                      border: 1px dashed var(--line2); flex: none; }
+    .iconpick .prev.has { border-style: solid; background-color: var(--panel); }
 
-  .log { font: 12.5px/1.6 var(--mono); background: var(--panel2); color: var(--text); border: 1px solid var(--line);
-         border-radius: 9px; padding: 12px 14px; max-height: 280px; overflow: auto; white-space: pre-wrap; margin-top: 14px; display: none; }
-  .log .warn { color: var(--warn); } .log .err { color: var(--err); } .log .ok { color: var(--ok); font-weight: 600; }
-  .bar { height: 6px; background: var(--panel2); border-radius: 99px; overflow: hidden; margin-top: 14px; display: none; }
-  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width .2s; }
-  .result { display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: #dafbe1; border: 1px solid #a6e2b4; }
-  .result .btn { margin-top: 8px; }
+    .log { font: 12.5px/1.6 var(--mono); background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+          border-radius: 9px; padding: 12px 14px; max-height: 280px; overflow: auto; white-space: pre-wrap; margin-top: 14px; display: none; }
+    .log .warn { color: var(--warn); } .log .err { color: var(--err); } .log .ok { color: var(--ok); font-weight: 600; }
+    .bar { height: 6px; background: var(--panel2); border-radius: 99px; overflow: hidden; margin-top: 14px; display: none; }
+    .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width .2s; }
+    .result { display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: #dafbe1; border: 1px solid #a6e2b4; }
+    .result .btn { margin-top: 8px; }
 
-  .cta { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-         background: linear-gradient(135deg, #fff8d6, #eaf2fb); border-color: #f0e3a8; }
-  .cta h3 { margin: 0 0 4px; font-size: 18px; }
-  .cta p { margin: 0; color: var(--muted); }
+    .cta { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+          background: linear-gradient(135deg, #fff8d6, #eaf2fb); border-color: #f0e3a8; }
+    .cta h3 { margin: 0 0 4px; font-size: 18px; }
+    .cta p { margin: 0; color: var(--muted); }
 
-  details { margin-top: 26px; color: var(--muted); }
-  details summary { cursor: pointer; color: var(--text); font-weight: 600; }
-  .faq h3 { color: var(--text); font-size: 15px; margin: 18px 0 4px; }
-  .faq p { margin: 0; }
-  code { font-family: var(--mono); font-size: .92em; background: var(--panel2); border: 1px solid var(--line);
-         padding: 0 5px; border-radius: 5px; color: var(--text); }
-</style>
+    details { margin-top: 26px; color: var(--muted); }
+    details summary { cursor: pointer; color: var(--text); font-weight: 600; }
+    .faq h3 { color: var(--text); font-size: 15px; margin: 18px 0 4px; }
+    .faq p { margin: 0; }
+    code { font-family: var(--mono); font-size: .92em; background: var(--panel2); border: 1px solid var(--line);
+          padding: 0 5px; border-radius: 5px; color: var(--text); }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=__GA_ID__"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '__GA_ID__');
+  </script>
 </head>
-<body>
-<div class="wrap">
-  <nav class="topbar">
-    <a class="gh" href="http://pyuibuilder.com/script-to-gui?utm_source=py2exe">
-      Script to GUI Converter
-    </a>
-    <a class="gh" id="githubLink" href="https://github.com/" target="_blank" rel="noopener" aria-label="View on GitHub">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      <span>GitHub</span>
-    </a>
-  </nav>
-  <header>
-    <h1>Python to <span>EXE</span> Converter, right in your browser</h1>
-    <p>Drop your script, pick your packages, download a Windows <code>.exe</code> or a Mac <code>.app</code>. No PyInstaller, no Python install, no upload: your code is packed on your own computer.</p>
-    <div class="badges">
-      <span class="badge"><b>Private</b> · files never leave your device</span>
-      <span class="badge"><b>pip packages</b> from PyPI</span>
-      <span class="badge"><b>Tkinter / CustomTkinter</b> ready</span>
-      <span class="badge"><b>Windows 10/11</b> x64</span>
-      <span class="badge"><b>macOS 12+</b> Apple Silicon</span>
-    </div>
-  </header>
-
-  <h3>How can a browser make an .exe or a Mac app?</h3>
-  <p>The .exe is a tiny launcher with an official Windows build of Python, your packages (wheels from PyPI) and your files attached. The Mac app is a standard <code>.app</code> folder holding a standalone Python build, your packages and your files. Nothing is compiled, so the browser only has to download and pack files.</p>
-
-  <h3>Is my code uploaded?</h3>
-  <p>No. Your files are read and packed by JavaScript on this page. The only downloads are Python itself and the packages you list from PyPI.</p>
-  
-  <h2>Convert your Python script to Exe</h2>
-
-  <!-- 1. files -->
-  <section class="card">
-    <h2><span class="step">1</span> Add your Python files</h2>
-    <div class="drop" id="drop" tabindex="0">
-      <strong>Drop a .py file or your whole project folder here</strong>
-      <span class="hint">or</span>
-      <div class="row" style="justify-content:center;margin-top:10px">
-        <button type="button" id="pickFiles">Choose files</button>
-        <button type="button" id="pickFolder">Choose folder</button>
-      </div>
-      <input type="file" id="fileInput" multiple hidden>
-      <input type="file" id="folderInput" webkitdirectory multiple hidden>
-    </div>
-    <div class="files" id="fileList" hidden></div>
-  </section>
-
-  <!-- 2. options -->
-  <section class="card">
-    <h2><span class="step">2</span> Options</h2>
-    <div class="grid">
-      <div><label class="f" for="target">Build for</label><select id="target"></select></div>
-      <div><label class="f" for="entry">Script to run</label><select id="entry"><option>— add files first —</option></select></div>
-      <div><label class="f" for="appName">App name</label><input type="text" id="appName" placeholder="MyApp"></div>
-      <div><label class="f" for="pyver">Python version</label><select id="pyver"><option>loading…</option></select></div>
-      <div><label class="f" for="version">Version</label><input type="text" id="version" value="1.0.0" placeholder="1.0.0"></div>
-      <div>
-        <label class="f">Icon <span class="hint">(PNG, 512×512+ works best)</span></label>
-        <div class="iconpick">
-          <div class="prev" id="iconPrev"></div>
-          <button type="button" id="pickIcon">Choose image</button>
-          <a href="#" id="clearIcon" class="hint" hidden>remove</a>
-          <input type="file" id="iconInput" accept="image/png,image/jpeg,image/webp,image/svg+xml,.ico" hidden>
+  <body>
+    <div class="wrap">
+      <nav class="topbar">
+        <a class="gh" style="margin-right: 3px;" href="https://pyuibuilder.com/script-to-gui?utm_source=py2exe">
+          Script to GUI Converter
+        </a>
+        <a class="gh" id="githubLink" href="https://github.com/PaulleDemon/py2exe" target="_blank" rel="noopener" aria-label="View on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+      <header>
+        <h1>Python to <span>EXE</span> Converter, right in your browser</h1>
+        <p>Drop your script, pick your packages, download a Windows <code>.exe</code> or a Mac <code>.app</code>. No PyInstaller, no Python install, no upload: your code is packed on your own computer.</p>
+        <div class="badges">
+          <span class="badge"><b>Private</b> · files never leave your device</span>
+          <span class="badge"><b>pip packages</b> from PyPI</span>
+          <span class="badge"><b>Tkinter / CustomTkinter</b> ready</span>
+          <span class="badge"><b>Windows 10/11</b> x64</span>
+          <span class="badge"><b>macOS 12+</b> Apple Silicon</span>
         </div>
-      </div>
-      <div>
-        <label class="f">Window</label>
-        <div class="seg">
-          <input type="radio" name="mode" id="mWin" value="windowed" checked><label for="mWin">GUI app (no console)</label>
-          <input type="radio" name="mode" id="mCon" value="console"><label for="mCon">Console</label>
+      </header>
+
+      <h3>Is my code uploaded?</h3>
+      <p>No. Your files are read and packed by JavaScript on this page. The only downloads are Python itself and the packages you list from PyPI.</p>
+
+      <h3>How to use this?</h3>
+      <p>Please go through <a href="https://github.com/PaulleDemon/py2exe#how-to-use" target="_blank" rel="noreferrer noopener">Github readme</a></p>
+      
+      <h2>Convert your Python script to Exe</h2>
+      
+      <!-- 1. files -->
+      <section class="card">
+        <h2><span class="step">1</span> Add your Python files</h2>
+        <div class="drop" id="drop" tabindex="0">
+          <strong>Drop a .py file or your whole project folder here</strong>
+          <span class="hint">or</span>
+          <div class="row" style="justify-content:center;margin-top:10px">
+            <button type="button" id="pickFiles">Choose files</button>
+            <button type="button" id="pickFolder">Choose folder</button>
+          </div>
+          <input type="file" id="fileInput" multiple hidden>
+          <input type="file" id="folderInput" webkitdirectory multiple hidden>
         </div>
+        <div class="files" id="fileList" hidden></div>
+      </section>
+
+      <!-- 2. options -->
+      <section class="card">
+        <h2><span class="step">2</span> Options</h2>
+        <div class="grid">
+          <div><label class="f" for="target">Build for</label><select id="target"></select></div>
+          <div><label class="f" for="entry">Script to run</label><select id="entry"><option>— add files first —</option></select></div>
+          <div><label class="f" for="appName">App name</label><input type="text" id="appName" placeholder="MyApp"></div>
+          <div><label class="f" for="pyver">Python version</label><select id="pyver"><option>loading…</option></select></div>
+          <div><label class="f" for="version">Version</label><input type="text" id="version" value="1.0.0" placeholder="1.0.0"></div>
+          <div>
+            <label class="f">Icon <span class="hint">(PNG, 512×512+ works best)</span></label>
+            <div class="iconpick">
+              <div class="prev" id="iconPrev"></div>
+              <button type="button" id="pickIcon">Choose image</button>
+              <a href="#" id="clearIcon" class="hint" hidden>remove</a>
+              <input type="file" id="iconInput" accept="image/png,image/jpeg,image/webp,image/svg+xml,.ico" hidden>
+            </div>
+          </div>
+          <div>
+            <label class="f">Window</label>
+            <div class="seg">
+              <input type="radio" name="mode" id="mWin" value="windowed" checked><label for="mWin">GUI app (no console)</label>
+              <input type="radio" name="mode" id="mCon" value="console"><label for="mCon">Console</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. packages -->
+      <section class="card">
+        <h2><span class="step">3</span> Packages</h2>
+        <label class="f" for="reqs">One per line, like <code>requirements.txt</code>. Detected from your imports; edit if needed.</label>
+        <textarea id="reqs" spellcheck="false" placeholder="customtkinter&#10;pillow>=10&#10;requests"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="detect">Detect from imports</button>
+          <button type="button" id="pickWheels">Add .whl files</button>
+          <input type="file" id="wheelInput" accept=".whl" multiple hidden>
+          <span class="hint">Use wheels for private packages or ones with no Windows wheel on PyPI.</span>
+        </div>
+        <ul class="wheels" id="wheelList"></ul>
+      </section>
+
+      <!-- 4. build -->
+      <section class="card">
+        <h2><span class="step">4</span> Build</h2>
+        <button class="primary big" id="build" disabled>Convert to EXE</button>
+        <div class="bar" id="bar"><i></i></div>
+        <div class="log" id="log"></div>
+        <div class="result" id="result"></div>
+      </section>
+
+      <section class="card cta">
+        <div>
+          <h3>Your script deserves a real GUI</h3>
+          <p>Turn any Python script into a desktop app with drag-and-drop. Tkinter, CustomTkinter and PySide, no AI, fully offline.</p>
+        </div>
+        <a class="btn primary" href="https://pyuibuilder.com/?utm_source=py2exe" target="_blank" rel="noopener">Try PyUIBuilder →</a>
+      </section>
+
+      <div class="faq">
+        <summary> <b>How it works &amp; FAQ</b></summary>
+        <h3>How can a browser make an .exe or a Mac app?</h3>
+        <p>The .exe is a tiny launcher with an official Windows build of Python, your packages (wheels from PyPI) and your files attached. The Mac app is a standard <code>.app</code> folder holding a standalone Python build, your packages and your files. Nothing is compiled, so the browser only has to download and pack files.</p>
+
+        <h3>What happens when someone runs it?</h3>
+        <p>On first run it unpacks itself to <code>%LOCALAPPDATA%\pyx2exe</code> (a few seconds), then starts instantly afterwards. Arguments and exit codes pass through, and <code>__file__</code> paths work as normal.</p>
+        <h3>Windows says "Windows protected your PC"</h3>
+        <p>That's SmartScreen, which warns about any new unsigned program. Click <b>More info → Run anyway</b>, or sign the .exe with a code-signing certificate before you share it.</p>
+        <h3>Mac: "Apple could not verify… is free of malware"</h3>
+        <p>macOS blocks apps that aren't signed by an Apple developer. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only need to do this once.</p>
+        <h3>How do icons work?</h3>
+        <p>Upload one square image (a 1024×1024 PNG is ideal) and it's resized for every size Windows and macOS need. On Windows it becomes the .exe icon and, for Tkinter and CustomTkinter apps, the window and taskbar icon too, unless your code sets its own with <code>iconbitmap()</code>.</p>
+        <h3>A package failed: "no Windows wheel"</h3>
+        <p>Some packages only publish source code. Build the wheel on a Windows PC with <code>pip wheel &lt;package&gt;</code>, then add the .whl in step 3.</p>
+        
       </div>
     </div>
-  </section>
 
-  <!-- 3. packages -->
-  <section class="card">
-    <h2><span class="step">3</span> Packages</h2>
-    <label class="f" for="reqs">One per line, like <code>requirements.txt</code>. Detected from your imports; edit if needed.</label>
-    <textarea id="reqs" spellcheck="false" placeholder="customtkinter&#10;pillow>=10&#10;requests"></textarea>
-    <div class="row" style="margin-top:10px">
-      <button type="button" id="detect">Detect from imports</button>
-      <button type="button" id="pickWheels">Add .whl files</button>
-      <input type="file" id="wheelInput" accept=".whl" multiple hidden>
-      <span class="hint">Use wheels for private packages or ones with no Windows wheel on PyPI.</span>
-    </div>
-    <ul class="wheels" id="wheelList"></ul>
-  </section>
+    <script type="module">
+    import { resolve, buildExe, buildMacApp, detectImports, parseRequirements, inspectWheel, normName, TARGETS,
+            makeIco, makeIcns, parseIco, ICO_SIZES, ICNS_SIZES } from "./builder.js";
 
-  <!-- 4. build -->
-  <section class="card">
-    <h2><span class="step">4</span> Build</h2>
-    <button class="primary big" id="build" disabled>Convert to EXE</button>
-    <div class="bar" id="bar"><i></i></div>
-    <div class="log" id="log"></div>
-    <div class="result" id="result"></div>
-  </section>
+    // ── config: where the stubs and runtimes are hosted (same origin is simplest) ──
+    const STUB_BASE = "./stub/";
+    const RUNTIME_BASE = "./runtimes/";
+    const PYPI = "https://pypi.org/pypi";
+    const CACHE = "pyx2exe-v1";
+    const SKIP_DIRS = /(^|\/)(__pycache__|\.git|\.hg|\.svn|\.venv|venv|env|\.idea|\.vscode|node_modules|dist|build|\.mypy_cache|\.pytest_cache)(\/|$)/;
+    const SKIP_FILES = /\.(pyc|pyo|exe|spec)$/i;
+    const GUI_HINTS = /^\s*(import|from)\s+(tkinter|customtkinter|ttkbootstrap|PySide6|PyQt5|PyQt6|wx|kivy|pygame|flet|dearpygui)\b/m;
 
-  <section class="card cta">
-    <div>
-      <h3>Your script deserves a real GUI</h3>
-      <p>Turn any Python script into a desktop app with drag-and-drop. Tkinter, CustomTkinter and PySide, no AI, fully offline.</p>
-    </div>
-    <a class="btn primary" href="https://pyuibuilder.com/?utm_source=py2exe" target="_blank" rel="noopener">Try PyUIBuilder →</a>
-  </section>
+    const $ = (id) => document.getElementById(id);
+    const state = { files: [], wheels: [], runtimes: [], icon: null };
 
-  <div class="faq">
-    <summary> <b>How it works &amp; FAQ</b></summary>
-    <h3>What happens when someone runs it?</h3>
-    <p>On first run it unpacks itself to <code>%LOCALAPPDATA%\pyx2exe</code> (a few seconds), then starts instantly afterwards. Arguments and exit codes pass through, and <code>__file__</code> paths work as normal.</p>
-    <h3>Windows says "Windows protected your PC"</h3>
-    <p>That's SmartScreen, which warns about any new unsigned program. Click <b>More info → Run anyway</b>, or sign the .exe with a code-signing certificate before you share it.</p>
-    <h3>Mac: "Apple could not verify… is free of malware"</h3>
-    <p>macOS blocks apps that aren't signed by an Apple developer. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only need to do this once.</p>
-    <h3>How do icons work?</h3>
-    <p>Upload one square image (a 1024×1024 PNG is ideal) and it's resized for every size Windows and macOS need. On Windows it becomes the .exe icon and, for Tkinter and CustomTkinter apps, the window and taskbar icon too, unless your code sets its own with <code>iconbitmap()</code>.</p>
-    <h3>A package failed: "no Windows wheel"</h3>
-    <p>Some packages only publish source code. Build the wheel on a Windows PC with <code>pip wheel &lt;package&gt;</code>, then add the .whl in step 3.</p>
-    
-  </div>
-</div>
+    // ── icon ──
+    $("pickIcon").onclick = () => $("iconInput").click();
+    $("iconInput").onchange = async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const isIco = /\.ico$/i.test(file.name);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      try {
+        if (isIco) parseIco(bytes); else await createImageBitmap(file);
+      } catch { alert("That image couldn't be read. Try a PNG."); return; }
+      state.icon = { file, isIco, bytes };
+      const prev = $("iconPrev");
+      prev.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
+      prev.classList.add("has");
+      $("clearIcon").hidden = false;
+    };
+    $("clearIcon").onclick = (e) => {
+      e.preventDefault(); state.icon = null;
+      $("iconPrev").style.backgroundImage = ""; $("iconPrev").classList.remove("has"); $("clearIcon").hidden = true;
+    };
 
-<script type="module">
-import { resolve, buildExe, buildMacApp, detectImports, parseRequirements, inspectWheel, normName, TARGETS,
-         makeIco, makeIcns, parseIco, ICO_SIZES, ICNS_SIZES } from "./builder.js";
-
-// ── config: where the stubs and runtimes are hosted (same origin is simplest) ──
-const STUB_BASE = "./stub/";
-const RUNTIME_BASE = "./runtimes/";
-const PYPI = "https://pypi.org/pypi";
-const CACHE = "pyx2exe-v1";
-const SKIP_DIRS = /(^|\/)(__pycache__|\.git|\.hg|\.svn|\.venv|venv|env|\.idea|\.vscode|node_modules|dist|build|\.mypy_cache|\.pytest_cache)(\/|$)/;
-const SKIP_FILES = /\.(pyc|pyo|exe|spec)$/i;
-const GUI_HINTS = /^\s*(import|from)\s+(tkinter|customtkinter|ttkbootstrap|PySide6|PyQt5|PyQt6|wx|kivy|pygame|flet|dearpygui)\b/m;
-
-const $ = (id) => document.getElementById(id);
-const state = { files: [], wheels: [], runtimes: [], icon: null };
-
-// ── icon ──
-$("pickIcon").onclick = () => $("iconInput").click();
-$("iconInput").onchange = async (e) => {
-  const file = e.target.files[0];
-  e.target.value = "";
-  if (!file) return;
-  const isIco = /\.ico$/i.test(file.name);
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  try {
-    if (isIco) parseIco(bytes); else await createImageBitmap(file);
-  } catch { alert("That image couldn't be read. Try a PNG."); return; }
-  state.icon = { file, isIco, bytes };
-  const prev = $("iconPrev");
-  prev.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
-  prev.classList.add("has");
-  $("clearIcon").hidden = false;
-};
-$("clearIcon").onclick = (e) => {
-  e.preventDefault(); state.icon = null;
-  $("iconPrev").style.backgroundImage = ""; $("iconPrev").classList.remove("has"); $("clearIcon").hidden = true;
-};
-
-// Render the chosen image to square PNGs (image is fitted, transparent padding)
-async function renderPngs(file, sizes) {
-  let bmp;
-  try { bmp = await createImageBitmap(file); }
-  catch { throw new Error("This browser can't read that icon image. Use a PNG."); }
-  const out = [];
-  for (const size of sizes) {
-    const c = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(size, size)
-      : Object.assign(document.createElement("canvas"), { width: size, height: size });
-    const ctx = c.getContext("2d");
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-    const k = Math.min(size / bmp.width, size / bmp.height);
-    const w = bmp.width * k, h = bmp.height * k;
-    ctx.drawImage(bmp, (size - w) / 2, (size - h) / 2, w, h);
-    const blob = c.convertToBlob ? await c.convertToBlob({ type: "image/png" })
-      : await new Promise((r) => c.toBlob(r, "image/png"));
-    out.push({ size, data: new Uint8Array(await blob.arrayBuffer()) });
-  }
-  return out;
-}
-
-// ── runtimes ──
-(async () => {
-  try {
-    const r = await fetch(RUNTIME_BASE + "manifest.json");
-    state.runtimes = (await r.json()).runtimes || [];
-  } catch { state.runtimes = []; }
-  state.runtimes.forEach((r) => { r.target = r.os === "macos" ? "macos-arm64" : "windows-x64"; });
-  const targets = Object.keys(TARGETS).filter((t) => state.runtimes.some((r) => r.target === t));
-  $("target").innerHTML = targets.length
-    ? targets.map((t) => `<option value="${t}">${t === "macos-arm64" ? "macOS app (Apple Silicon)" : "Windows .exe (x64)"}</option>`).join("")
-    : `<option value="">No runtimes found in ${RUNTIME_BASE}</option>`;
-  const guess = /Mac/.test(navigator.platform || navigator.userAgent) && targets.includes("macos-arm64") ? "macos-arm64" : targets[0];
-  if (guess) $("target").value = guess;
-  fillVersions();
-})();
-
-function fillVersions() {
-  const t = $("target").value;
-  const sel = $("pyver");
-  const opts = state.runtimes.map((rt, i) => [rt, i]).filter(([rt]) => rt.target === t);
-  sel.innerHTML = opts.length ? opts.map(([rt, i]) => `<option value="${i}">Python ${rt.version}</option>`).join("")
-                              : `<option value="">—</option>`;
-  const def = opts.find(([rt]) => rt.default);
-  if (def) sel.value = String(def[1]);
-  $("build").textContent = t === "macos-arm64" ? "Convert to Mac app" : "Convert to EXE";
-  refresh();
-}
-$("target").onchange = fillVersions;
-
-// ── file intake ──
-const drop = $("drop");
-$("pickFiles").onclick = (e) => { e.stopPropagation(); $("fileInput").click(); };
-$("pickFolder").onclick = (e) => { e.stopPropagation(); $("folderInput").click(); };
-drop.onclick = () => $("fileInput").click();
-$("fileInput").onchange = (e) => addFileList([...e.target.files].map((f) => [f.name, f]));
-$("folderInput").onchange = (e) => addFileList([...e.target.files].map((f) => [f.webkitRelativePath || f.name, f]));
-drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
-drop.ondragleave = () => drop.classList.remove("over");
-drop.ondrop = async (e) => {
-  e.preventDefault(); drop.classList.remove("over");
-  const items = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
-  const out = [];
-  const walk = async (entry, prefix) => {
-    if (entry.isFile) {
-      out.push([prefix + entry.name, await new Promise((res, rej) => entry.file(res, rej))]);
-    } else if (entry.isDirectory) {
-      const reader = entry.createReader();
-      let batch;
-      do {
-        batch = await new Promise((res, rej) => reader.readEntries(res, rej));
-        for (const c of batch) await walk(c, prefix + entry.name + "/");
-      } while (batch.length);
+    // Render the chosen image to square PNGs (image is fitted, transparent padding)
+    async function renderPngs(file, sizes) {
+      let bmp;
+      try { bmp = await createImageBitmap(file); }
+      catch { throw new Error("This browser can't read that icon image. Use a PNG."); }
+      const out = [];
+      for (const size of sizes) {
+        const c = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(size, size)
+          : Object.assign(document.createElement("canvas"), { width: size, height: size });
+        const ctx = c.getContext("2d");
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+        const k = Math.min(size / bmp.width, size / bmp.height);
+        const w = bmp.width * k, h = bmp.height * k;
+        ctx.drawImage(bmp, (size - w) / 2, (size - h) / 2, w, h);
+        const blob = c.convertToBlob ? await c.convertToBlob({ type: "image/png" })
+          : await new Promise((r) => c.toBlob(r, "image/png"));
+        out.push({ size, data: new Uint8Array(await blob.arrayBuffer()) });
+      }
+      return out;
     }
-  };
-  if (items.length) for (const it of items) await walk(it, "");
-  else out.push(...[...e.dataTransfer.files].map((f) => [f.name, f]));
-  addFileList(out);
-};
 
-async function addFileList(pairs) {
-  const wheels = pairs.filter(([p]) => p.endsWith(".whl"));
-  if (wheels.length) await addWheels(wheels.map(([, f]) => f));
-  pairs = pairs.filter(([p]) => !p.endsWith(".whl") && !SKIP_DIRS.test(p) && !SKIP_FILES.test(p));
-  if (!pairs.length) return;
-  // strip a shared top folder ("myproject/main.py" → "main.py")
-  const tops = new Set(pairs.map(([p]) => p.includes("/") ? p.split("/")[0] : ""));
-  const strip = tops.size === 1 && !tops.has("") ? [...tops][0].length + 1 : 0;
-  const files = [];
-  for (const [p, f] of pairs) {
-    const data = new Uint8Array(await f.arrayBuffer());
-    files.push({ path: p.slice(strip), data, text: /\.(pyw?|txt)$/i.test(p) ? new TextDecoder().decode(data) : "" });
-  }
-  // merge with existing
-  const map = new Map(state.files.map((f) => [f.path, f]));
-  for (const f of files) map.set(f.path, f);
-  state.files = [...map.values()].sort((a, b) => a.path.localeCompare(b.path));
-  onFilesChanged();
-}
+    // ── runtimes ──
+    (async () => {
+      try {
+        const r = await fetch(RUNTIME_BASE + "manifest.json");
+        state.runtimes = (await r.json()).runtimes || [];
+      } catch { state.runtimes = []; }
+      state.runtimes.forEach((r) => { r.target = r.os === "macos" ? "macos-arm64" : "windows-x64"; });
+      const targets = Object.keys(TARGETS).filter((t) => state.runtimes.some((r) => r.target === t));
+      $("target").innerHTML = targets.length
+        ? targets.map((t) => `<option value="${t}">${t === "macos-arm64" ? "macOS app (Apple Silicon)" : "Windows .exe (x64)"}</option>`).join("")
+        : `<option value="">No runtimes found in ${RUNTIME_BASE}</option>`;
+      const guess = /Mac/.test(navigator.platform || navigator.userAgent) && targets.includes("macos-arm64") ? "macos-arm64" : targets[0];
+      if (guess) $("target").value = guess;
+      fillVersions();
+    })();
 
-function onFilesChanged() {
-  const py = state.files.filter((f) => /\.pyw?$/i.test(f.path));
-  const sel = $("entry");
-  const prev = sel.value;
-  const prefer = ["main.py", "__main__.py", "app.py", "run.py", "gui.py"];
-  const rootPy = py.filter((f) => !f.path.includes("/"));
-  const pick = py.find((f) => f.path === prev) || prefer.map((n) => py.find((f) => f.path === n)).find(Boolean)
-    || rootPy[0] || py[0];
-  sel.innerHTML = py.length ? py.map((f) => `<option>${esc(f.path)}</option>`).join("") : "<option>— no .py files —</option>";
-  if (pick) sel.value = pick.path;
-
-  const total = state.files.reduce((s, f) => s + f.data.length, 0);
-  const list = $("fileList");
-  list.hidden = false;
-  list.innerHTML = `<div class="hint">${state.files.length} files · ${fmt(total)} · <a href="#" id="clear">clear</a></div>` +
-    state.files.map((f) => `<div class="${f.path === sel.value ? "e" : ""}">${esc(f.path)}</div>`).join("");
-  $("clear").onclick = (e) => { e.preventDefault(); state.files = []; $("reqs").value = ""; list.hidden = true; onFilesChanged(); };
-
-  const reqFile = state.files.find((f) => /(^|\/)requirements\.txt$/i.test(f.path));
-  if (reqFile && !$("reqs").value.trim()) $("reqs").value = reqFile.text.trim();
-  else if (!$("reqs").value.trim()) runDetect();
-
-  if (pick) {
-    if (!$("appName").dataset.touched) $("appName").value = titleCase(pick.path.split("/").pop().replace(/\.pyw?$/i, ""));
-    const gui = py.some((f) => GUI_HINTS.test(f.text)) || pick.path.endsWith(".pyw");
-    (gui ? $("mWin") : $("mCon")).checked = true;
-  }
-  refresh();
-}
-$("entry").onchange = onFilesChanged;
-$("appName").oninput = () => { $("appName").dataset.touched = "1"; };
-
-function runDetect() {
-  const pkgs = detectImports(state.files);
-  const cur = $("reqs").value.trim();
-  const have = new Set(cur ? parseSafe(cur).map((r) => r.key) : []);
-  const add = pkgs.filter((p) => !have.has(normName(p)) && !state.wheels.some((w) => w.key === normName(p)));
-  $("reqs").value = [cur, ...add].filter(Boolean).join("\n");
-}
-$("detect").onclick = runDetect;
-function parseSafe(t) { try { return parseRequirements(t); } catch { return []; } }
-
-// ── wheels ──
-$("pickWheels").onclick = () => $("wheelInput").click();
-$("wheelInput").onchange = (e) => addWheels([...e.target.files]);
-async function addWheels(files) {
-  for (const f of files) {
-    const data = new Uint8Array(await f.arrayBuffer());
-    try {
-      const info = await inspectWheel(f.name, data);
-      state.wheels = state.wheels.filter((w) => w.key !== normName(info.name));
-      state.wheels.push({ filename: f.name, data, ...info, key: normName(info.name) });
-    } catch (err) { alert(err.message); }
-  }
-  $("wheelList").innerHTML = state.wheels.map((w, i) =>
-    `<li>${esc(w.filename)} <a href="#" data-i="${i}">remove</a></li>`).join("");
-  $("wheelList").querySelectorAll("a").forEach((a) => a.onclick = (e) => {
-    e.preventDefault(); state.wheels.splice(+a.dataset.i, 1); addWheels([]);
-  });
-}
-
-function refresh() {
-  $("build").disabled = !state.files.some((f) => /\.pyw?$/i.test(f.path)) || !$("pyver").value;
-}
-
-// ── build ──
-const logEl = $("log");
-function log(msg, cls = "") {
-  logEl.style.display = "block";
-  const d = document.createElement("div");
-  if (cls) d.className = cls;
-  d.textContent = msg;
-  logEl.appendChild(d);
-  logEl.scrollTop = logEl.scrollHeight;
-}
-const setBar = (x) => { $("bar").style.display = "block"; $("bar").firstElementChild.style.width = `${Math.round(x * 100)}%`; };
-
-async function getBytes(url, label, onProg) {
-  let cache = null;
-  try { cache = await caches.open(CACHE); const hit = await cache.match(url); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch {}
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`Download failed (${r.status}): ${label}`);
-  const len = +r.headers.get("content-length") || 0;
-  const reader = r.body.getReader();
-  const chunks = []; let got = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value); got += value.length;
-    if (len && onProg) onProg(got / len);
-  }
-  const out = new Uint8Array(got);
-  let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
-  try { if (cache) await cache.put(url, new Response(out.slice())); } catch {}
-  return out;
-}
-
-$("build").onclick = async () => {
-  const btn = $("build");
-  btn.disabled = true; logEl.innerHTML = ""; $("result").style.display = "none";
-  const t0 = performance.now();
-  try {
-    const rt = state.runtimes[+$("pyver").value];
-    const windowed = $("mWin").checked;
-    const entry = $("entry").value;
-    let name = ($("appName").value.trim() || "app").replace(/[\\/:*?"<>|]+/g, "").trim() || "app";
-
-    const target = rt.target;
-    const mac = target === "macos-arm64";
-    log(`Resolving packages for Python ${rt.version} (${TARGETS[target].label})…`);
-    const provided = new Map(state.wheels.map((w) => [w.key, w]));
-    const reqs = [...parseRequirements($("reqs").value),
-      ...state.wheels.map((w) => ({ name: w.name, key: w.key, extras: [], specs: [], specText: "", marker: "" }))];
-    const pkgs = await resolve(reqs, { pyFull: rt.version, target, index: PYPI, provided, log });
-    setBar(0.05);
-
-    log(`Downloading Python ${rt.version} runtime…`);
-    const [stub, runtime] = await Promise.all([
-      mac ? null : getBytes(STUB_BASE + (windowed ? "launcher-windowed.exe" : "launcher-console.exe"), "launcher"),
-      getBytes(RUNTIME_BASE + rt.file, "Python runtime", (x) => setBar(0.05 + x * 0.45)),
-    ]);
-    setBar(0.5);
-
-    const wheels = state.wheels.map((w) => ({ filename: w.filename, data: w.data }));
-    const toGet = pkgs.filter((p) => p.file);
-    let n = 0;
-    await Promise.all(toGet.map(async (p) => {
-      const data = await getBytes(p.file.url, p.file.filename);
-      wheels.push({ filename: p.file.filename, data });
-      log(`↓ ${p.file.filename} (${fmt(data.length)})`);
-      setBar(0.5 + (++n / toGet.length) * 0.3);
-    }));
-
-    log("Packing…");
-    const appFiles = state.files.map((f) => ({ path: f.path, data: f.data }));
-    const onProgress = (x) => setBar(0.8 + x * 0.2);
-    const version = $("version").value.trim() || "1.0.0";
-    let icon = null, icns = null;
-    if (state.icon) {
-      log("Making icon…");
-      if (mac) icns = makeIcns(await renderPngs(state.icon.file, ICNS_SIZES));
-      else icon = state.icon.isIco ? state.icon.bytes : makeIco(await renderPngs(state.icon.file, ICO_SIZES));
+    function fillVersions() {
+      const t = $("target").value;
+      const sel = $("pyver");
+      const opts = state.runtimes.map((rt, i) => [rt, i]).filter(([rt]) => rt.target === t);
+      sel.innerHTML = opts.length ? opts.map(([rt, i]) => `<option value="${i}">Python ${rt.version}</option>`).join("")
+                                  : `<option value="">—</option>`;
+      const def = opts.find(([rt]) => rt.default);
+      if (def) sel.value = String(def[1]);
+      $("build").textContent = t === "macos-arm64" ? "Convert to Mac app" : "Convert to EXE";
+      refresh();
     }
-    const exe = mac
-      ? await buildMacApp({ runtime, appName: name, version, icns, appFiles, entry, wheels, windowed, log, onProgress })
-      : await buildExe({ stub, runtime, appName: name, version, icon, appFiles, entry, wheels, log, onProgress });
+    $("target").onchange = fillVersions;
 
-    const url = URL.createObjectURL(new Blob([exe], { type: mac ? "application/zip" : "application/vnd.microsoft.portable-executable" }));
-    const file = mac ? `${name}-macOS.zip` : `${name}.exe`;
-    const tip = mac
-      ? `<b>Note:</b> Unzip it to get <b>${esc(name)}.app</b> and drag it to Applications. The first time you open it, macOS blocks it because it isn't signed: open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. Needs macOS 12+ on an Apple Silicon Mac.`
-      : `<b>Note:</b> First launch unpacks the app (a few seconds). If Windows shows "protected your PC", click <b>More info → Run anyway</b>.`;
-    const res = $("result");
-    res.innerHTML = `<b>${esc(file)}</b> is ready · ${fmt(exe.length)} · built in ${((performance.now() - t0) / 1000).toFixed(1)} s<br>
-      <a class="btn primary" href="${url}" download="${esc(file)}">Download ${esc(file)}</a>
-      <p class="primary" style="margin:10px 0 0">${tip}</p>`;
-    res.style.display = "block";
-    log("Done ✓", "ok");
-    res.querySelector("a").click();
-  } catch (err) {
-    console.error(err);
-    log("✗ " + err.message, "err");
-  } finally {
-    btn.disabled = false;
-  }
-};
+    // ── file intake ──
+    const drop = $("drop");
+    $("pickFiles").onclick = (e) => { e.stopPropagation(); $("fileInput").click(); };
+    $("pickFolder").onclick = (e) => { e.stopPropagation(); $("folderInput").click(); };
+    drop.onclick = () => $("fileInput").click();
+    $("fileInput").onchange = (e) => addFileList([...e.target.files].map((f) => [f.name, f]));
+    $("folderInput").onchange = (e) => addFileList([...e.target.files].map((f) => [f.webkitRelativePath || f.name, f]));
+    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = async (e) => {
+      e.preventDefault(); drop.classList.remove("over");
+      const items = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
+      const out = [];
+      const walk = async (entry, prefix) => {
+        if (entry.isFile) {
+          out.push([prefix + entry.name, await new Promise((res, rej) => entry.file(res, rej))]);
+        } else if (entry.isDirectory) {
+          const reader = entry.createReader();
+          let batch;
+          do {
+            batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+            for (const c of batch) await walk(c, prefix + entry.name + "/");
+          } while (batch.length);
+        }
+      };
+      if (items.length) for (const it of items) await walk(it, "");
+      else out.push(...[...e.dataTransfer.files].map((f) => [f.name, f]));
+      addFileList(out);
+    };
 
-function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function fmt(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
-function titleCase(s) { return s.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\s+/g, ""); }
-</script>
-</body>
+    async function addFileList(pairs) {
+      const wheels = pairs.filter(([p]) => p.endsWith(".whl"));
+      if (wheels.length) await addWheels(wheels.map(([, f]) => f));
+      pairs = pairs.filter(([p]) => !p.endsWith(".whl") && !SKIP_DIRS.test(p) && !SKIP_FILES.test(p));
+      if (!pairs.length) return;
+      // strip a shared top folder ("myproject/main.py" → "main.py")
+      const tops = new Set(pairs.map(([p]) => p.includes("/") ? p.split("/")[0] : ""));
+      const strip = tops.size === 1 && !tops.has("") ? [...tops][0].length + 1 : 0;
+      const files = [];
+      for (const [p, f] of pairs) {
+        const data = new Uint8Array(await f.arrayBuffer());
+        files.push({ path: p.slice(strip), data, text: /\.(pyw?|txt)$/i.test(p) ? new TextDecoder().decode(data) : "" });
+      }
+      // merge with existing
+      const map = new Map(state.files.map((f) => [f.path, f]));
+      for (const f of files) map.set(f.path, f);
+      state.files = [...map.values()].sort((a, b) => a.path.localeCompare(b.path));
+      onFilesChanged();
+    }
+
+    function onFilesChanged() {
+      const py = state.files.filter((f) => /\.pyw?$/i.test(f.path));
+      const sel = $("entry");
+      const prev = sel.value;
+      const prefer = ["main.py", "__main__.py", "app.py", "run.py", "gui.py"];
+      const rootPy = py.filter((f) => !f.path.includes("/"));
+      const pick = py.find((f) => f.path === prev) || prefer.map((n) => py.find((f) => f.path === n)).find(Boolean)
+        || rootPy[0] || py[0];
+      sel.innerHTML = py.length ? py.map((f) => `<option>${esc(f.path)}</option>`).join("") : "<option>— no .py files —</option>";
+      if (pick) sel.value = pick.path;
+
+      const total = state.files.reduce((s, f) => s + f.data.length, 0);
+      const list = $("fileList");
+      list.hidden = false;
+      list.innerHTML = `<div class="hint">${state.files.length} files · ${fmt(total)} · <a href="#" id="clear">clear</a></div>` +
+        state.files.map((f) => `<div class="${f.path === sel.value ? "e" : ""}">${esc(f.path)}</div>`).join("");
+      $("clear").onclick = (e) => { e.preventDefault(); state.files = []; $("reqs").value = ""; list.hidden = true; onFilesChanged(); };
+
+      const reqFile = state.files.find((f) => /(^|\/)requirements\.txt$/i.test(f.path));
+      if (reqFile && !$("reqs").value.trim()) $("reqs").value = reqFile.text.trim();
+      else if (!$("reqs").value.trim()) runDetect();
+
+      if (pick) {
+        if (!$("appName").dataset.touched) $("appName").value = titleCase(pick.path.split("/").pop().replace(/\.pyw?$/i, ""));
+        const gui = py.some((f) => GUI_HINTS.test(f.text)) || pick.path.endsWith(".pyw");
+        (gui ? $("mWin") : $("mCon")).checked = true;
+      }
+      refresh();
+    }
+    $("entry").onchange = onFilesChanged;
+    $("appName").oninput = () => { $("appName").dataset.touched = "1"; };
+
+    function runDetect() {
+      const pkgs = detectImports(state.files);
+      const cur = $("reqs").value.trim();
+      const have = new Set(cur ? parseSafe(cur).map((r) => r.key) : []);
+      const add = pkgs.filter((p) => !have.has(normName(p)) && !state.wheels.some((w) => w.key === normName(p)));
+      $("reqs").value = [cur, ...add].filter(Boolean).join("\n");
+    }
+    $("detect").onclick = runDetect;
+    function parseSafe(t) { try { return parseRequirements(t); } catch { return []; } }
+
+    // ── wheels ──
+    $("pickWheels").onclick = () => $("wheelInput").click();
+    $("wheelInput").onchange = (e) => addWheels([...e.target.files]);
+    async function addWheels(files) {
+      for (const f of files) {
+        const data = new Uint8Array(await f.arrayBuffer());
+        try {
+          const info = await inspectWheel(f.name, data);
+          state.wheels = state.wheels.filter((w) => w.key !== normName(info.name));
+          state.wheels.push({ filename: f.name, data, ...info, key: normName(info.name) });
+        } catch (err) { alert(err.message); }
+      }
+      $("wheelList").innerHTML = state.wheels.map((w, i) =>
+        `<li>${esc(w.filename)} <a href="#" data-i="${i}">remove</a></li>`).join("");
+      $("wheelList").querySelectorAll("a").forEach((a) => a.onclick = (e) => {
+        e.preventDefault(); state.wheels.splice(+a.dataset.i, 1); addWheels([]);
+      });
+    }
+
+    function refresh() {
+      $("build").disabled = !state.files.some((f) => /\.pyw?$/i.test(f.path)) || !$("pyver").value;
+    }
+
+    // ── build ──
+    const logEl = $("log");
+    function log(msg, cls = "") {
+      logEl.style.display = "block";
+      const d = document.createElement("div");
+      if (cls) d.className = cls;
+      d.textContent = msg;
+      logEl.appendChild(d);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+    const setBar = (x) => { $("bar").style.display = "block"; $("bar").firstElementChild.style.width = `${Math.round(x * 100)}%`; };
+
+    async function getBytes(url, label, onProg) {
+      let cache = null;
+      try { cache = await caches.open(CACHE); const hit = await cache.match(url); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch {}
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`Download failed (${r.status}): ${label}`);
+      const len = +r.headers.get("content-length") || 0;
+      const reader = r.body.getReader();
+      const chunks = []; let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        if (len && onProg) onProg(got / len);
+      }
+      const out = new Uint8Array(got);
+      let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+      try { if (cache) await cache.put(url, new Response(out.slice())); } catch {}
+      return out;
+    }
+
+    $("build").onclick = async () => {
+      const btn = $("build");
+      btn.disabled = true; logEl.innerHTML = ""; $("result").style.display = "none";
+      const t0 = performance.now();
+      try {
+        const rt = state.runtimes[+$("pyver").value];
+        const windowed = $("mWin").checked;
+        const entry = $("entry").value;
+        let name = ($("appName").value.trim() || "app").replace(/[\\/:*?"<>|]+/g, "").trim() || "app";
+
+        const target = rt.target;
+        const mac = target === "macos-arm64";
+        log(`Resolving packages for Python ${rt.version} (${TARGETS[target].label})…`);
+        const provided = new Map(state.wheels.map((w) => [w.key, w]));
+        const reqs = [...parseRequirements($("reqs").value),
+          ...state.wheels.map((w) => ({ name: w.name, key: w.key, extras: [], specs: [], specText: "", marker: "" }))];
+        const pkgs = await resolve(reqs, { pyFull: rt.version, target, index: PYPI, provided, log });
+        setBar(0.05);
+
+        log(`Downloading Python ${rt.version} runtime…`);
+        const [stub, runtime] = await Promise.all([
+          mac ? null : getBytes(STUB_BASE + (windowed ? "launcher-windowed.exe" : "launcher-console.exe"), "launcher"),
+          getBytes(RUNTIME_BASE + rt.file, "Python runtime", (x) => setBar(0.05 + x * 0.45)),
+        ]);
+        setBar(0.5);
+
+        const wheels = state.wheels.map((w) => ({ filename: w.filename, data: w.data }));
+        const toGet = pkgs.filter((p) => p.file);
+        let n = 0;
+        await Promise.all(toGet.map(async (p) => {
+          const data = await getBytes(p.file.url, p.file.filename);
+          wheels.push({ filename: p.file.filename, data });
+          log(`↓ ${p.file.filename} (${fmt(data.length)})`);
+          setBar(0.5 + (++n / toGet.length) * 0.3);
+        }));
+
+        log("Packing…");
+        const appFiles = state.files.map((f) => ({ path: f.path, data: f.data }));
+        const onProgress = (x) => setBar(0.8 + x * 0.2);
+        const version = $("version").value.trim() || "1.0.0";
+        let icon = null, icns = null;
+        if (state.icon) {
+          log("Making icon…");
+          if (mac) icns = makeIcns(await renderPngs(state.icon.file, ICNS_SIZES));
+          else icon = state.icon.isIco ? state.icon.bytes : makeIco(await renderPngs(state.icon.file, ICO_SIZES));
+        }
+        const exe = mac
+          ? await buildMacApp({ runtime, appName: name, version, icns, appFiles, entry, wheels, windowed, log, onProgress })
+          : await buildExe({ stub, runtime, appName: name, version, icon, appFiles, entry, wheels, log, onProgress });
+
+        const url = URL.createObjectURL(new Blob([exe], { type: mac ? "application/zip" : "application/vnd.microsoft.portable-executable" }));
+        const file = mac ? `${name}-macOS.zip` : `${name}.exe`;
+        const tip = mac
+          ? `<b>Note:</b> Unzip it to get <b>${esc(name)}.app</b> and drag it to Applications. The first time you open it, macOS blocks it because it isn't signed: open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. Needs macOS 12+ on an Apple Silicon Mac.`
+          : `<b>Note:</b> First launch unpacks the app (a few seconds). If Windows shows "protected your PC", click <b>More info → Run anyway</b>.`;
+        const res = $("result");
+        res.innerHTML = `<b>${esc(file)}</b> is ready · ${fmt(exe.length)} · built in ${((performance.now() - t0) / 1000).toFixed(1)} s<br>
+          <a class="btn primary" href="${url}" download="${esc(file)}">Download ${esc(file)}</a>
+          <p class="primary" style="margin:10px 0 0">${tip}</p>`;
+        res.style.display = "block";
+        log("Done ✓", "ok");
+        res.querySelector("a").click();
+      } catch (err) {
+        console.error(err);
+        log("✗ " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function fmt(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+    function titleCase(s) { return s.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\s+/g, ""); }
+    </script>
+  </body>
 </html>
