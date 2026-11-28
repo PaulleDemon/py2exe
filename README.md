@@ -1,4 +1,4 @@
-# pyx2exe: Python to EXE & Mac app, in your browser
+# Py2exe: Python to EXE & Mac app, in your browser
 ![](python-to-exe.png)
 
 Convert a Python script into a **Windows `.exe`** or a **macOS `.app`** right in your browser.
